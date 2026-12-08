@@ -1,0 +1,15 @@
+# macOS system files
+.DS_Store
+**/.DS_Store
+
+# Linux system files
+.directory
+**/.directory
+
+# Windows system files
+Thumbs.db
+**/Thumbs.db
+
+# VS Code files
+.vscode/
+*.code-workspace
