@@ -8,9 +8,6 @@ if (!defined('ABSPATH')) {
     exit; // Exit if accessed directly
 }
 
-// CHANGES!
-echo 'Why is this not a change?';
-
 $admin_url = home_url('/admin/');
 require_once LOOPIS_SUBSITE_DIR . '/includes/functions/admin-extra/update-setting.php';
 
