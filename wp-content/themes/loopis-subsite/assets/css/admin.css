@@ -1,0 +1,44 @@
+/** 
+ * Admin styling for "LOOPIS Subsite" and "LOOPIS Mainsite".
+ *
+ * Separated from base.css for clarity 
+ */
+
+/*  Admin bar */
+body.admin-bar #header { margin-top: 32px; }
+
+/*  Admin content */
+.admin-content { }
+
+/*  Admin emojis */
+.admin-content .emoji { filter: grayscale(50%); }
+.admin-block .emoji { filter: grayscale(40%); }
+.footer-admin .emoji { filter: grayscale(40%); }
+.header-admin .emoji { filter: grayscale(40%); }
+
+/* Admin tables */
+.admin-table { width: 100%; border-collapse: collapse; }
+.admin-table th,
+.admin-table td { padding: 8px; text-align: left; }
+.admin-table th { background-color: #f4f4f4; font-weight: bold; }
+.admin-table tr:nth-child(even) { background-color: #f5f5f5; }
+.admin-table tr:nth-child(odd) { background-color: #ffffff; }
+
+/* Admin grid */
+.admin-grid { display: grid; }
+.admin-grid { align-items: center; }
+.admin-grid { padding: 0 0; }
+.admin-grid { border-bottom: 1px solid rgba(0,0,0,.1); }
+.admin-grid  {grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.admin-grid > div { padding: 8px 8px; }
+.admin-grid > div { display: flex; }
+.admin-grid > div { height: 100%; }
+.admin-grid > div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.admin-grid > div { border-right: 1px solid rgba(0, 0, 0, .1); }
+.admin-grid > div:last-child { border-right: 0 }
+
+/* User cards */
+.user-card { background-color: #f5f5f5; padding: 8px; margin-bottom: 10px; }
+.user-card p { margin: 5px 0; }
+.user-card span { display: inline-block; margin-right: 15px; }
+.user-card span.detail { font-size: 14px; float: right; display: inline-block; margin: 0px; }

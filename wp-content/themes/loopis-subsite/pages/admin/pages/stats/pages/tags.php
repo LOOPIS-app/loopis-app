@@ -1,0 +1,94 @@
+<?php
+/**
+ * Statistics for tags (called categories in UI))
+ * 
+ * Will be improved to use generic functions.
+ * Will be improved to use custom database table.
+ */
+
+if (!defined('ABSPATH')) {
+    exit;
+}
+?>
+
+<h1>📊 Kategorier</h1>
+<hr>
+<p class="small">💡 Kategorier för hämtade annonser.</p>
+<?php
+// Get the selected start and end dates from the GET request
+$start_date = isset($_GET['start_date']) ? sanitize_text_field($_GET['start_date']) : '';
+$end_date = isset($_GET['end_date']) ? sanitize_text_field($_GET['end_date']) : '';
+
+// Render dropdown and get the selected year
+include_once LOOPIS_SUBSITE_DIR . '/pages/admin/functions/stats_select_year.php';
+$stats_selection = stats_select_year();
+$selected_year = $stats_selection['selected_year'];
+$days_passed = $stats_selection['days_passed'];
+
+$categories = loopis_cats(['fetched']);
+$tags = get_tags();
+
+// Create an array to store the post counts for each tag
+$tag_post_counts = array();
+
+// Initialize the counter for total tags
+$total_tags = count($tags); // Total number of tags
+
+foreach ($tags as $tag) {
+    $post_count = 0;
+
+    foreach ($categories as $category_id) {
+        $args = array(
+            'post_type'      => array('post', 'borrow'),
+            'tag__in'        => $tag->term_id,
+            'category__in'   => $category_id,
+            'posts_per_page' => -1,
+        );
+
+        // Add year to the query if not 'all'
+        if ($selected_year !== 'all') {
+            $args['date_query'] = array(
+                array(
+                    'year' => $selected_year,
+                ),
+            );
+        }
+
+        $category_query = new WP_Query($args);
+        $post_count += $category_query->post_count;
+        wp_reset_postdata();
+    }
+
+    $tag_post_counts[$tag->term_id] = $post_count;
+}
+
+// Sort the tag post counts array in descending order
+arsort($tag_post_counts);
+?>
+
+<div class="columns">
+    <div class="column1">↓ Bokstavsordning</div>
+    <div class="column2" style="justify-content: flex-start;">↓ Popularitet</div>
+</div>
+<hr>
+<div class="column_half">
+    <div>
+        <?php foreach ($tags as $tag) : ?>
+            <p><span class="big-label">
+            <i class="fas fa-hashtag"></i><?php echo $tag->name; ?> <span style="color:#999">(<?php echo $tag_post_counts[$tag->term_id]; ?>)</span></span></p>
+        <?php endforeach; ?>
+    </div>
+    <div>
+        <?php
+        // Output tags in order of popularity with numbering
+        $counter = 1; // Initialize the counter
+        foreach ($tag_post_counts as $tag_id => $post_count) {
+            $tag = get_tag($tag_id);
+        ?>
+            <p>
+            <?php echo $counter; ?>. <span class="big-label"><i class="fas fa-hashtag"></i><?php echo $tag->name; ?> <span style="color:#999">(<?php echo $post_count; ?>)</span></span></p>
+        <?php 
+            $counter++; // Increment the counter
+        } ?>
+    </div>
+</div>

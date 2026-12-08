@@ -1,0 +1,28 @@
+/**
+ * Theme Name:  LOOPIS Subsite
+ * Version:     1.10
+ * Description: Theme providing frontend for LOOPIS.app subsites
+ * Author:      The Develoopers
+ * Author URI:  https://loopis.org
+ * License:     GPL-3.0-or-later
+ * License URI: https://www.gnu.org/licenses/gpl-3.0.html
+ * Text Domain: loopis-subsite
+ */
+
+/**
+ * ========== 
+ * IMPORTANT!
+ * ==========
+ *
+ * All CSS files of "LOOPIS Subsite" are also enqueued in "LOOPIS Mainsite".
+ * Make sure that adjustments to the files work for both themes!
+ */
+
+/**
+ * =========== 
+ * WP OVERRIDE
+ * ===========
+ *
+ * Some CSS files for overriding WordPress defaults are enqueued only in the main site:
+ * wp-activate.css, wp-login.css, wp-signup.css.
+ */
