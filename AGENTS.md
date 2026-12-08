@@ -1,6 +1,6 @@
 # AGENTS.md
 
-**⚠️ Keep this short**
+**⚠️ Keep this short!**. 
 This document should be kept up to date but limited to 100 lines. More detailed information about specific components is redirected to their respective folders.
 
 ## Project overview
