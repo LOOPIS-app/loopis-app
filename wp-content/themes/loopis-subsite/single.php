@@ -106,7 +106,7 @@ $image_3_id = get_post_meta($post_id, 'image_3', true);
 
                 <?php 
                 // Access control
-                if (in_array('member', $user_roles, true) || current_user_can('loopis_locker')) {
+                if (in_array('member', $user_roles, true) || current_user_can('loopis_locker') || current_user_can('manage_options') ) {
 
                     // Post actions
                     include LOOPIS_SUBSITE_DIR . '/templates/post/post-actions.php';

@@ -14,7 +14,6 @@ require_once LOOPIS_SUBSITE_DIR . '/includes/functions/admin-extra/update-settin
 $location = get_blog_details()->blogname ?? 'Sverige';
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['mail-test'])) {
     if (
-        !current_user_can('manage_options') ||
         !isset($_POST['send_mail_nonce']) ||
         !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['send_mail_nonce'])), 'send_mail')
     ) {
@@ -47,7 +46,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['mail-test'])) {
 }
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['mail-save'])) {
     if (
-        !current_user_can('manage_options') ||
         !isset($_POST['send_mail_nonce']) ||
         !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['send_mail_nonce'])), 'send_mail')
     ) {

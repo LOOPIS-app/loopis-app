@@ -57,7 +57,7 @@ if ($terms && !is_wp_error($terms)) {
 <!-- POST INTERACTION-->
 <?php 
 // Access control
-if ( current_user_can('member') || current_user_can('administrator') ) { 
+if ( current_user_can('member') || current_user_can('manage_options') ) { 
 
 	// Comments
 	if (comments_open()) { comments_template('/comments.php', true); }
