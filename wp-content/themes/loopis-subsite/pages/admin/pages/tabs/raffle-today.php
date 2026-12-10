@@ -121,6 +121,7 @@ $count = $the_query->found_posts;
 <p class="small">💡 Verktyg endast för webmaster.</p>
 
     <?php if (isset($_POST['start_raffle'])) {
+        include_once LOOPIS_CRONJOBS_DIR . '/assets/loopis-cronjobs-manual.php';
         loopis_cronjobs_raffle();
     } ?>
     <form method="post" class="arb" action="">
