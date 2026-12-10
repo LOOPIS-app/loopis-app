@@ -1,6 +1,6 @@
 <?php
 /**
- * Page which unregisters user.
+ * Page for unsubscribing from tipsmail.
  * 
  * 
  * @package LOOPIS_Theme
@@ -8,7 +8,17 @@
  */
 
 get_header();
+
+// Get current user
 $user_id = absint( $_GET['uid'] ?? $_POST['uid'] ?? 0 );
+
+// Get blog location
+$location = get_blog_details()->blogname ?? 'Sverige';
+
+// Get activity URL
+$activity_url = home_url('/activity/');
+
+// Get token for unsubscribing
 $token   = sanitize_text_field(
     wp_unslash( $_GET['token'] ?? $_POST['token'] ?? '' )
 );
@@ -52,14 +62,14 @@ $action_url = add_query_arg(
     ],
     get_permalink()
 );
-
-
 ?>
-    <div class="page-padding">
-   <h1> 💌 Avprenumerera på tipsmejlet</h1>
+
+<div class="page-padding">
+   <h1>✉️ Avprenumerera</h1>
    <hr>    
-   <p class="small">💡Du kan prenumerera på nytt under min aktivitet -> inställningar</p>
-          <?php 
+   <p class="small">💡 Inställningar för mailutskick</p>
+
+        <?php 
         $unsubscribe_notice = isset( $_GET['mail_unsubscribed'] )
             ? sanitize_text_field( wp_unslash( $_GET['mail_unsubscribed'] ) )
             : '';
@@ -69,21 +79,26 @@ $action_url = add_query_arg(
             echo '</div>';
         }
         ?>
-        <div class="loopis-form-wrapper">
-    <form class="loopis-form" method="post" action="<?php echo esc_url( $action_url ); ?>">
+    <div class="loopis-form-wrapper">
+        <form class="loopis-form" method="post" action="<?php echo esc_url( $action_url ); ?>">
         <input type="hidden" name="uid" value="<?php echo esc_attr( $user_id ); ?>">
         <input type="hidden" name="token" value="<?php echo esc_attr( $token ); ?>">
         <?php wp_nonce_field( 'loopis_unsubscribe_' . $user_id ); ?>
-        <label>Klicka här för att avprenumerera på tipsmejlet:</label>
+        <p>🎁 Tips på nya annonser (<?php echo esc_html( $location ); ?>)</p>
         <button type="submit" <?php 
         if( '1' === $unsubscribe_notice ){echo 'class="grey" disabled';}
         ?>>Avprenumerera</button>
     </form>
 
-
-
-        <div class="clear"></div>
+    <div class="clear"></div>
     </div>
+
+    <p>Du kan ändra detta när som helst:<br>
+    <span class="label">👤 Min aktivitet</span> → <span class="label">⚙️</span> →
+    <span class="mega-link"><a href="<?php echo esc_url( add_query_arg(array([
+            'view' => 'settings-subsite',
+        ]), $activity_url) ); ?>">✉️ Mailutskick</a></span></p>
+
     </div><!--page-padding-->
 
 <?php get_footer(); ?>

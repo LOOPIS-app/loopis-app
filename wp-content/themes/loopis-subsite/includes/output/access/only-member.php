@@ -10,4 +10,7 @@ if (!defined('ABSPATH')) {
 <div class="loopis-message information">
 	<p>🚧 Du behöver vara medlem för att se något här.</p>
 	<p><span class="big-link"><?php get_template_part('templates/links/go-back'); ?></span></p>
+	<p><?php if ( ! is_user_logged_in() ) {
+	    include LOOPIS_MAINSITE_DIR . '/templates/links/log-in-button.php';
+	} ?></p>
 </div>
