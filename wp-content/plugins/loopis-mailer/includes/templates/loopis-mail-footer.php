@@ -40,15 +40,16 @@ function loopis_mail_footer(string $text = ''): string {
 
 function loopis_weekly_mail_footer(int $user_id): string {
     $location = get_blog_details()->blogname ?? 'Sverige';
+    $location_url = get_blog_details()->siteurl ?? 'https://loopis.app';
     $html =  '<div style="margin: 0 auto; padding: 0px; text-align: center; font-size: 16px;">
 
-        Se alla annonser → <a href="https://loopis.app">LOOPIS.app</a>
+        Se alla annonser → <a href="' . esc_url($location_url) . '">LOOPIS.app</a>
 
         <hr style="border: none; border-top: 5px dotted; border-color: #eee;" />
 
-        <img src="'.LOOPIS_MAILER_URI.'/assets/img/LOOPIS_mail_footer.png" alt="" width="300" />
+        <img src="'.LOOPIS_MAILER_URI.'/assets/img/LOOPIS_mail_footer.png" alt="" width="300" style="display: block; margin: 0 auto;" />
 
-        Vill du inte ha tips från ' . $location . ' längre? <a href="'.unregister_url($user_id).'">Klicka här!</a>
+        <p style="font-size:12px;">Vill du inte ha tips från ' . $location . ' längre? <a href="'.unregister_url($user_id).'">Klicka här!</a></p>
         </div>';
     return $html;
 }

@@ -17,11 +17,11 @@ if ( ! defined( 'ABSPATH' ) ) {
     <span class="mega-link"><a href="<?php echo esc_url( add_query_arg('view', 'pages/search-member', $admin_url) ); ?>">👤 Sök användare</a></span>
 </div>
 
-<h3>💌 Skicka tipsmail</h3>
+<h3>✉️ Skicka mail</h3>
 <hr>
 <div class="span-list">
-    <span class="mega-link"><a href="<?php echo esc_url( add_query_arg('view', 'pages/tipsmail-posts', $admin_url) ); ?>">📌 Välj annonser</a></span>
     <span class="mega-link"><a href="<?php echo esc_url( add_query_arg('view', 'pages/tipsmail', $admin_url) ); ?>">💌 Skicka tipsmail</a></span>
+    <span class="mega-link"><a href="<?php echo esc_url( add_query_arg('view', 'pages/tipsmail-posts', $admin_url) ); ?>">📌 Välj tips</a></span>
 </div>
 
 <h3>🛠 Mer verktyg</h3>

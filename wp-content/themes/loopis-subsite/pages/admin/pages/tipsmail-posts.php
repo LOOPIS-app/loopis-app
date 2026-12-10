@@ -67,7 +67,7 @@ if (isset($_GET['empty_mail_tips'])) {
 ?>
 
 <!-- Output title and instructions -->
-<h1>📌 Välj annonser</h1>
+<h1>📌 Välj tips</h1>
 <hr>
 <p class="small">💡 Här väljer du annonser för tipsmail.</p>
 
