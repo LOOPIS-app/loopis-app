@@ -57,7 +57,7 @@ function admin_action_book_locker(int $winner_id, int $post_id) {
 	// Send notification from LOTTEN to winner	
 	send_admin_notification_email ('🥳 Grattis @'.$winner_name.' – du har vunnit lottningen! <br>
 	⌛ Du får ett meddelande när du kan hämta i skåpet.', $post_id, $lotten ,$winner_id);
-	loopis_log_level2('		Notifying user: ' . $winner_id . "they're a winner");
+	loopis_log_level2('		Notifying user: ' . $winner_id . " - winner!");
 	
 	// Send notification from LOTTEN to author
 	send_admin_notification_email ('❤ '.$winner_name.' har vunnit lottningen! <br>
@@ -105,7 +105,7 @@ function admin_action_book_custom(int $winner_id, int $post_id) {
 	send_admin_notification_email ('🥳 Grattis @'.$winner_name.' – du har vunnit lottningen! <br>
 	📱 Du ska nu skicka ett sms till '.$author_name.' på '.$author_phone. ' för att komma överens om hämtning. <br>
 	📍 '.$location.' är den angivna adressen.', $post_id, $lotten , $winner_id);
-	loopis_log_level2('		Notifying user: ' . $winner_id . "they're a winner");
+	loopis_log_level2('		Notifying user: ' . $winner_id . " - loser.");
 	
 	// Send notification from LOTTEN to author
 	send_admin_notification_email ('❤ '.$winner_name.' har vunnit lottningen! <br>
@@ -159,7 +159,7 @@ function admin_action_raffle_locker(array $participants, int $tickets, int $post
 	// Send notification from LOTTEN to winner	
 	send_admin_notification_email ('🥳 Grattis @'.$winner_name.' – du har vunnit lottningen! <br>
 	⏳ Du får ett meddelande när du kan hämta i skåpet.', $post_id, $lotten, $winner_id);
-	loopis_log_level2('		Notifying user: ' . $winner_id . "they're a winner");
+	loopis_log_level2('		Notifying user: ' . $winner_id . " - winner!");
 
 	// Send notification from LOTTEN to author
 	$locker_code = get_locker_code();
@@ -176,7 +176,7 @@ function admin_action_raffle_locker(array $participants, int $tickets, int $post
 		$loser_name = get_user_by('ID', $loser_id)->display_name;
 		send_admin_notification_email ('💔 Du vann tyvärr inte lottningen @'.$loser_name.'. <br>
 		🍀 '.$tickets.' personer deltog. Bättre lycka nästa gång!', $post_id, $lotten, $loser_id);  
-		loopis_log_level2('		Notifying user: ' . $user_id . "they're not a winner");
+		loopis_log_level2('		Notifying user: ' . $user_id . " - loser.");
 	}
 	// Leave comment by LOTTEN
 	add_admin_comment ('<p class="lotten">🎲 Dags för lottning! '.$tickets.' personer deltar...<br>
@@ -239,7 +239,7 @@ function admin_action_raffle_custom(array $participants, int $tickets, int $post
 		$loser_name = get_user_by('ID', $loser_id)->display_name;
 		send_admin_notification_email ('💔 Du vann tyvärr inte lottningen @'.$loser_name.'. <br>
 		🍀 '.$tickets.' personer deltog. Bättre lycka nästa gång!', $post_id, $lotten, $loser_id); 
-		loopis_log_level2('		Notifying user: ' . $user_id . "they're not a winner");
+		loopis_log_level2('		Notifying user: ' . $user_id . " - loser.");
 	} 
 	
 	// Leave comment by LOTTEN
@@ -261,7 +261,7 @@ function get_lotten(){
 	);
 
 	if (!isset($lotten)) {
-	    $lotten = 11; // TODO: change to new LOTTEN ID in Multisite
+	    $lotten = 3;
 	}
 
 	return $lotten;
