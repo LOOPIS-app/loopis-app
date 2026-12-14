@@ -15,7 +15,7 @@ get_header(); ?>
     $user = wp_get_current_user();
     $user_roles = (array) $user->roles;
     $user_firstname = $user->first_name;
-    $user_primary_blog = get_usermeta($user_id, 'primary_blog', true);
+    $user_primary_blog = get_user_meta($user_id, 'primary_blog', true);
     
     // Check member data and payment
     if (array_intersect(array('member_pending', 'member_earlier', 'member_archived'), $user_roles)) {

@@ -17,7 +17,7 @@
     $user_id = get_current_user_id();
     $user = wp_get_current_user();
     $user_roles = (array) $user->roles;
-    $user_primary_blog = get_usermeta($user_id, 'primary_blog', true);
+    $user_primary_blog = get_user_meta($user_id, 'primary_blog', true);
 
     // Dynamic page loader 
     $page_dir = LOOPIS_MAINSITE_DIR . '/pages/user/';
