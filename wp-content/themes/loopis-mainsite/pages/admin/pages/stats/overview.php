@@ -10,9 +10,11 @@ if (!defined('ABSPATH')) {
 <hr>
 <p class="small">💡 Välj vilken statistik du vill se.</p>
 
-<p>I nuläget finns bara statistik för områden, på subsites.</p>
-<p>Här ska liknande läggas till, statistik baserad på ledger och nya smarta funktioner.</p> 
+<p>I nuläget finns vår statistik mestadels i enskilda områden.</p>
+<p>Här ska liknande övergripande statistik läggas till (baserad på ledger).</p> 
 
-<p>
-<span class="big-link"><a href="<?php echo esc_url( add_query_arg(array('view' => 'pages/stats/pages/demography'), $admin_url) ); ?>">👯 Demografi</a></span>&emsp;
-</p>
+<h3>Användare</h3>
+<hr>
+<div class="span-list">
+<span class="mega-link"><a href="<?php echo esc_url( add_query_arg(array('view' => 'pages/stats/pages/members'), $admin_url) ); ?>">📊 Demografi</a></span><br>
+</div>
