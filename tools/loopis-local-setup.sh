@@ -4,6 +4,8 @@
 #
 # A script to simplify local LOOPIS setup for development.
 #
+# TODO: Needs update to work with new monorepo structure.
+#
 # This script will:
 # - Create symlinks for the LOOPIS components in your local WP install.
 # - Configure wp-config.php with LOOPIS debug/test settings.
