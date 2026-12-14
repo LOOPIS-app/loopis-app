@@ -65,13 +65,13 @@ Create your local installation of LOOPIS.app by following these steps:
 - Use **WP Local** to install a **WordPress Multisite Network**.
 
 ### 3. Install LOOPIS
-- Make a zip of `loopis-config` and install as a plugin using **WP Admin**.
-- Navigate to the new menu item of the plugin in **WP Admin** and click install to configure the WordPress installation and database.
+- Download a .zip of `loopis-config` and install it as a plugin using **WP Admin**.
+- Click the new menu item of **LOOPIS Config** in **WP Admin** and click `Install LOOPIS`.
 
 ### 4. Setup your workspace
 - Run the script `loopis-local-setup.sh` to automatically connect the components in your IDE workspace to the WP Local installation, using symlinks.
 
 ## Contribution
 - Follow the setup process above.
-- See list of requests and issues on GitHub.
-- Commit your changes to branches named with your initials + the functionality in question (e.g. JH-booking-post-improvements)
+- See list of requests and issues in our GitHub [Projects](https://github.com/LOOPIS-app/loopis-app/projects).
+- Commit your changes to branches named with your initials + the functionality in question (e.g. JH-booking-post-improvements).
