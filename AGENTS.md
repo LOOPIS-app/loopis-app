@@ -1,6 +1,6 @@
 # AGENTS.md
 
-**⚠️ Keep this short!**. 
+**⚠️ Keep this short!**  
 This document should be kept up to date but limited to 100 lines. More detailed information about specific components is redirected to their respective folders.
 
 ## Project overview
@@ -65,10 +65,11 @@ Create your local installation of LOOPIS.app by following these steps:
 - Use WP Local to install a **WordPress Multisite Network**.
 
 ### 3. Install LOOPIS
-- Make a zip of `loopis-config` and install as a plugin using **WP Admin** for configuring the WordPress installation and database.
+- Make a zip of `loopis-config` and install as a plugin using **WP Admin**
+- Click install to configure the WordPress installation and database.
 
 ### 4. Setup your workspace
-- Run the script `loopis-local-setup.sh` for automatically connecting the components in your workspace to the WP Local installation, using symlinks.
+- Run the script `loopis-local-setup.sh` to automatically connect the components in your IDE workspace to the WP Local installation, using symlinks.
 
 ## Contribution
 - Follow the setup process above.
