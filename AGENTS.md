@@ -73,5 +73,5 @@ Create your local installation of LOOPIS.app by following these steps:
 
 ## Contribution
 - Follow the setup process above.
-- See list of requests and issues in our GitHub [Projects](https://github.com/LOOPIS-app/loopis-app/projects).
+- See list of requests and issues in our GitHub [Projects](https://github.com/orgs/LOOPIS-app/projects).
 - Commit your changes to branches named with your initials + the functionality in question (e.g. JH-booking-post-improvements).
