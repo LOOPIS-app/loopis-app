@@ -121,7 +121,7 @@ function loopis_send_en_masse_images(string $mail_content, string $mail_subject)
             ]);
     
 
-    $unsubscribed_ids = get_option('unsubscribed_mail_ids', []);
+    $unsubscribed_ids = loopis_get_setting('unsubscribed_mail_ids', []);
     $unsubscribed_ids = is_array($unsubscribed_ids)
         ? array_map('intval', $unsubscribed_ids)
         : [];
