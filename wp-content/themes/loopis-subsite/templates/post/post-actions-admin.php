@@ -8,6 +8,11 @@
 if (!defined('ABSPATH')) {
     exit; // Exit if accessed directly
 }
+
+// Get queue
+$queue = get_post_meta($post_id, 'queue', true);
+if (!is_array($queue)) { $queue = array(); }
+	$queue_count = count($queue);
 ?>
 
 <div class="post-actions">
@@ -20,7 +25,7 @@ if (!defined('ABSPATH')) {
 <?php endif;?>
 
 <!-- Fetcher will not fetch?  -->
-<?php if (in_category( array( 'locker', 'booked', 'booked_custom' )) && $queue_total > 0):
+<?php if (in_category( array( 'locker', 'booked', 'booked_custom' )) && $queue_count > 0):
 
 		// Include neccessary functions 
 		include_once LOOPIS_SUBSITE_DIR . '/includes/functions/user-extra/post-action-regret-admin.php'; 
