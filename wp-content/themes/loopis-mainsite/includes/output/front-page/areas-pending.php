@@ -88,6 +88,6 @@ $postarea_members_count = get_postarea_member_count($user_postarea);
 
 <?php
 // Debug for following up this new functionality
-error_log('DEBUG: User is viewing areas-pending.php');
-error_log('DEBUG: User has postarea "' . $user_postarea . '" and matching blog_post was = ' . ($blog_post ? 'found' : 'not found'));
+error_log('PENDING: ' . esc_html(get_userdata($user_id)->user_login) . ' (ID: ' . $user_id . ') is viewing areas-pending.php...');
+error_log('PENDING: >>> User has post_area "' . $user_postarea . '" and matching blog_post was ' . ($blog_post ? 'found' : 'not found'));
 ?>
