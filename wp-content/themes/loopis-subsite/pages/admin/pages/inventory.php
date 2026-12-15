@@ -24,6 +24,7 @@ $now_time = (new DateTime(current_time('mysql')))->getTimestamp();
 // Args
 $args = array( 
 	'post_type' => 'post',
+    'posts_per_page' => -1,
 	'cat' => loopis_cat('locker'),
 );
 
@@ -54,7 +55,7 @@ if ($the_query->have_posts()) {
     <?php $idx = 0; while ($the_query->have_posts()) : $the_query->the_post(); ?>
 
 <div class="post-list-post">
-	<div class="post-list-post-thumbnail"><?php the_post_thumbnail('thumbnail'); ?></div>
+	<div class="post-list-post-thumbnail"><a href="<?php the_permalink(); ?>"><?php the_post_thumbnail('thumbnail'); ?></a></div>
 	<div class="post-list-post-comment"><?php the_title(); ?></div>
 	<div class="post-list-post-meta" >
 		<input type="number" class="inventory-qty" data-index="<?php echo $idx; ?>" placeholder="Vikt (g)" min="0" onclick="event.stopPropagation()" style="width:100px; margin-left:10px;">

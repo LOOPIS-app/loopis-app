@@ -46,30 +46,35 @@ foreach ($tags as $tag) {
 // Sort the tag post counts array in descending order
 arsort($tag_post_counts); ?>
 
-<p>Tryck på en av våra <?php echo $total_tags; ?> kategorier för att se aktuella annonser.<br>
+<p>Det finns <?php echo $total_tags; ?> kategorier på LOOPIS.<br>
+Tryck på en kategori för att se aktuella annonser.<br>
 &nbsp;</p>
 <div class="columns"><div class="column1">↓ Bokstavsordning</div>
 <div class="column2" style="justify-content: flex-start;">↓ Popularitet</div></div>
 <hr>
 <div class="column_half">
     <div>
+        <div class="span-list">
         <?php foreach ($tags as $tag) : ?>
             <?php $tag_link = get_tag_link($tag->term_id); ?>
-            <p><span class="big-link">
+            <span class="mega-link">
             <a href="<?php echo $tag_link; ?>" title="<?php echo $tag->name; ?>" class="<?php echo $tag->slug; ?>">
-            <i class="fas fa-hashtag"></i><?php echo $tag->name; ?> <span style="color:#999">(<?php echo $tag_post_counts[$tag->term_id]; ?>)</span></a></span></p>
+            <i class="fas fa-hashtag"></i><?php echo $tag->name; ?> <span style="color:#999">(<?php echo $tag_post_counts[$tag->term_id]; ?>)</span></a></span><br>
         <?php endforeach; ?>
+        </div>
     </div>
     <div>
+        <div class="span-list">
         <?php
         // Output tags in order of popularity
         foreach ($tag_post_counts as $tag_id => $post_count) {
             $tag = get_tag($tag_id);
             $tag_link = get_tag_link($tag_id);
         ?>
-            <p><span class="big-link">
+            <span class="mega-link">
             <a href="<?php echo $tag_link; ?>" title="<?php echo $tag->name; ?>" class="<?php echo $tag->slug; ?>">
-			<i class="fas fa-hashtag"></i><?php echo $tag->name; ?> <span style="color:#999">(<?php echo $post_count; ?>)</span></a></span></p>
+			<i class="fas fa-hashtag"></i><?php echo $tag->name; ?> <span style="color:#999">(<?php echo $post_count; ?>)</span></a></span><br>
         <?php } ?>
+        </div>
     </div>
 </div>

@@ -117,7 +117,7 @@ $locker_code = get_locker_code();
 	<p>⚠ Denna annons har pausats av givaren och kan inte paxas.</p>	
 
 	<?php if ( $current == $author ) : ?>
-		<p>Gå till dina <span class="big-link"><a href="<?php echo esc_url( add_query_arg('status', 'paused', home_url('/pages/activity/posts/') ) ); ?>">😎 Pausade annonser</a></span> för att aktivera.<p>
+		<p>Gå till dina <span class="big-link"><a href="<?php echo esc_url( add_query_arg('status', 'paused', home_url('/activity/?view=posts-submitted&status=paused/') ) ); ?>">😎 Pausade annonser</a></span> för att aktivera.<p>
 	<?php endif;?>
 	
 	<?php if ( $current != $author ) : ?>
@@ -133,7 +133,7 @@ $locker_code = get_locker_code();
 <p>⚠ Denna annons är för tillfället automatiskt arkiverad eftersom den är äldre än 4 veckor.</p>	
 
 <?php if ( $current == $author ) : ?>
-	<p>Gå till dina <span class="big-link"><a href="<?php echo esc_url( add_query_arg('status', 'archived', home_url('/pages/activity/posts/') ) ); ?>">⭕ Arkiverade annonser</a></span> för att aktivera.<p>
+	<p>Gå till dina <span class="big-link"><a href="<?php echo esc_url( add_query_arg('status', 'archived', home_url('/activity/?view=posts-submitted&status=archived/') ) ); ?>">⭕ Arkiverade annonser</a></span> för att aktivera.<p>
 <?php endif;?>
 
 <?php if ( $current != $author ) : ?>

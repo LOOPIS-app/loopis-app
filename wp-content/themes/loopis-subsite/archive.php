@@ -48,7 +48,7 @@ get_header(); ?>
         <?php if ($count > 50) { get_template_part('templates/post-list/pagination'); } ?>
 
         <?php else : ?>
-            <p>💢 Inga inlägg hittades</p>
+            <p>💢 Inga annonser hittades.</p>
         <?php endif; ?>
 
 </div><!--page-padding-->
