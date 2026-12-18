@@ -87,9 +87,12 @@ function action_forward(int $post_id) {
 		// Send notification email from LOOPIS to every user in queue
 		$notification_message = '♻ Denna sak har skickats vidare!<br>⏳ Du kan delta i lottning igen imorgon klockan 12.<br>💡 Tips skickat till dig eftersom du stod i kö senast.';
 		foreach ($queue as $user_id) {
+			// Get user roles for the current user ID in the queue on the current site 
 			$user_info = get_userdata($user_id);
+			$user_roles = $user_info->roles;
 			if ($user_info) {
-				if(in_array('member_earlier',$user_info->roles)){
+				// Send notification only to users with the 'member' role
+				if(in_array('member',$user_roles)){
 					send_admin_notification_email($notification_message, $new_post_id, 2, (int) $user_id);
 					$queue_count++;
 				}
@@ -99,7 +102,10 @@ function action_forward(int $post_id) {
 
 	// Add one comment from LOOPIS on post if there were users in the queue
 	if ($queue_count > 0) {
-		$admin_comment = '<p class="forward">♻ Denna sak har skickats vidare!<br>⏳ Alla kan delta i lottning igen imorgon klockan 12.<br>💡 Tips skickat till <span>🔔 ' . $queue_count . ' användare</span> som stod i kö senast.</p>';
+		$admin_comment = '
+		<p class="forward">♻ Denna sak har skickats vidare!<br>
+		⏳ Alla kan delta i lottning igen imorgon klockan 12.<br>
+		💡 Tips skickat till <span>🔔 ' . $queue_count . ' användare</span> som stod i kö senast.</p>';
 		add_admin_comment($admin_comment, $new_post_id, 2);
 	}
 	
