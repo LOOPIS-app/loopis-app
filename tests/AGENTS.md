@@ -5,13 +5,14 @@ This folder is the central home for tests run from the `loopis-app` monorepo roo
 
 ## Current coverage
 
-- **Develooper:** plugin loading, logs, roles, sample users and posts, and
+- **loopis-develooper:** plugin loading, logs, roles, sample users and posts, and
   sample images. See [test commands](./loopis-develooper/README.md).
-- **Admin:** plugin loading across frontend, main-site and subsite contexts.
+- **loopis-admin:** plugin loading across frontend, main-site and subsite contexts.
   See [test commands](./loopis-admin/README.md).
-- **Webmaster:** plugin loading, image conversion and cleanup, WebP metadata, Move User
+- **loopis-webmaster:** plugin loading, image conversion and cleanup, WebP metadata, Move User
   and the table editor. See [test commands and prerequisites](./loopis-webmaster/README.md).
-- **Theme:** forwarded-post image reuse and gift-form image selection. See
+- **loopis-subsite:** forwarded-post image reuse, gift-form image selection, and
+  mail-settings submission. See
   [test commands](./loopis-subsite/README.md).
 
 The current tests are standalone PHP regression scripts, designed by Copilot.

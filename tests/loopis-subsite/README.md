@@ -1,4 +1,4 @@
-# Theme tests
+# LOOPIS Subsite theme tests
 > Created by Copilot
 
 These standalone PHP regression tests check LOOPIS Subsite functionality using
@@ -9,6 +9,7 @@ Run commands from the monorepo root directory (`loopis-app`):
 ```sh
 php tests/loopis-subsite/post-forward.php
 php tests/loopis-subsite/gift-form-images.php
+php tests/loopis-subsite/mail-settings-submit.php
 for mode in create reorder rotate upload-failure invalid stale; do
     php tests/loopis-subsite/gift-form-submit.php "$mode"
 done
