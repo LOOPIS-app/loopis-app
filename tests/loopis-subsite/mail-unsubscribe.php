@@ -68,7 +68,14 @@ $GLOBALS['unsubscribe_test_parent'] = 0;
 $GLOBALS['unsubscribe_test_logged_in'] = false;
 
 require dirname( __DIR__, 2 ) . '/wp-content/plugins/loopis-mailer/loopis-mailer.php';
-require LOOPIS_SUBSITE_DIR . '/includes/filters/privacy-filter.php';
+foreach ( array( 'loopis_unsubscribe_token', 'loopis_unsubscribe_user', 'loopis_resubscribe_user' ) as $function ) {
+    if ( ! function_exists( $function ) ) {
+        throw new RuntimeException( 'Subscription functions must be available when the plugin loads.' );
+    }
+}
+loopis_get_mail();
+loopis_get_mail();
+require LOOPIS_SUBSITE_DIR . '/includes/filters/private-filters.php';
 
 if ( function_exists( 'loopis_unsubscribe_link_data' ) ) {
     throw new RuntimeException( 'Unsubscribe functions must not load before the unsubscribe page.' );
