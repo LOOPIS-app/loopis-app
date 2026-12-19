@@ -10,9 +10,7 @@
  * Disable wp-admin for non-admin users
  */
 add_action( 'admin_init', function() {
-    global $pagenow;
-    $is_admin_post =isset($pagenow, $_REQUEST['action']) &&'admin-post.php' === $pagenow;
-    if ( is_admin() && !current_user_can('manage_options') && !wp_doing_ajax() && $is_mail_admin_post) {
+    if ( is_admin() && !current_user_can('manage_options') && !wp_doing_ajax() ) {
         wp_redirect( home_url() );
         exit;
     }

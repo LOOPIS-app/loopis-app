@@ -78,9 +78,17 @@ add_filter( 'the_author', function ( $display_name ) {
 
     return $display_name;
 } );
-add_action( 'admin_post_loopis_save_mail_settings', 'loopis_save_mail_settings' );
+add_action( 'template_redirect', 'loopis_handle_mail_settings_submission' );
 
-function loopis_save_mail_settings() {
+function loopis_handle_mail_settings_submission() {
+    if (
+        ! isset( $_SERVER['REQUEST_METHOD'], $_POST['action'] )
+        || 'POST' !== strtoupper( $_SERVER['REQUEST_METHOD'] )
+        || 'loopis_save_mail_settings' !== $_POST['action']
+    ) {
+        return;
+    }
+
     if ( ! is_user_logged_in() ) {
         wp_die( 'You must be logged in.' );
     }
