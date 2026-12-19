@@ -1,6 +1,7 @@
 <?php
 
 define( 'ABSPATH', __DIR__ . '/' );
+define( 'LOOPIS_SUBSITE_DIR', dirname( __DIR__, 2 ) . '/wp-content/themes/loopis-subsite' );
 
 class MailSettingsTestRedirect extends RuntimeException {
     public $url;
@@ -32,7 +33,18 @@ function home_url( $path = '' ) { return 'https://example.test' . $path; }
 function wp_safe_redirect( $url ) { throw new MailSettingsTestRedirect( $url ); }
 function wp_die( $message ) { throw new RuntimeException( $message ); }
 
-require dirname( __DIR__, 2 ) . '/wp-content/themes/loopis-subsite/includes/filters/post-filters.php';
+foreach ( glob( LOOPIS_SUBSITE_DIR . '/includes/filters/*.php' ) as $file ) {
+    if ( in_array( basename( $file ), array( 'form-filters.php', 'privacy-filter.php' ), true ) ) {
+        include_once $file;
+    }
+}
+
+if (
+    2 !== count( $GLOBALS['mail_settings_test_actions']['template_redirect'] )
+    || 'loopis_handle_mail_settings_submission' !== $GLOBALS['mail_settings_test_actions']['template_redirect'][0]
+) {
+    throw new RuntimeException( 'The submission hook must be registered once, before the privacy hook.' );
+}
 
 $handler = $GLOBALS['mail_settings_test_actions']['template_redirect'][0];
 $GLOBALS['mail_settings_test_saved'] = null;

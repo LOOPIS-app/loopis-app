@@ -10,6 +10,7 @@ Run commands from the monorepo root directory (`loopis-app`):
 php tests/loopis-subsite/post-forward.php
 php tests/loopis-subsite/gift-form-images.php
 php tests/loopis-subsite/mail-settings-submit.php
+php tests/loopis-subsite/mail-unsubscribe.php
 for mode in create reorder rotate upload-failure invalid stale; do
     php tests/loopis-subsite/gift-form-submit.php "$mode"
 done
