@@ -2,10 +2,14 @@
 /**
  * Extended search functionality on frontend search pages.
  * 
+ * Always included in functions.php
+ * 
  * Features:
  * - Limit search to specified categories
  * - Extend search to include tag names
  * - Enable search in partial words (wildcard search)
+ * 
+ * TODO: Check if allowed categories can be handled using exclude_hidden() in post-filters.php
  */
 
 if (!defined('ABSPATH')) {

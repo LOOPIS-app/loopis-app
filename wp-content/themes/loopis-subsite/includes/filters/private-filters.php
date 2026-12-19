@@ -1,12 +1,22 @@
 <?php
 /**
- * Redirects user from privated sites.
+ * Redirects user from private sites.
  *  
  * Always included in functions.php
- * 
- * @package LOOPIS_Theme
- * @subpackage Frontend
  */
+
+
+// Check if the current page is the unsubscribe page.
+function loopis_is_unsubscribe_page() {
+    if ( ! is_page() ) {
+        return false;
+    }
+
+    $page = get_queried_object();
+    return 'link' === $page->post_name && 0 === (int) $page->post_parent;
+}
+
+// Redirect users from private sites if they are not logged in or not members of the blog.
 add_action( 'template_redirect', function() {
     $area_privacy = filter_var(loopis_get_setting( 'area_privacy', false ),FILTER_VALIDATE_BOOLEAN);
 
@@ -20,6 +30,7 @@ add_action( 'template_redirect', function() {
         || ( defined( 'REST_REQUEST' ) && REST_REQUEST )
         || ( defined( 'DOING_CRON' ) && DOING_CRON )
         || current_user_can( 'manage_options' )
+        || loopis_is_unsubscribe_page()
     ) {
         return;
     }

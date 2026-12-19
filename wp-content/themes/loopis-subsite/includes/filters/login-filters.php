@@ -1,20 +1,9 @@
 <?php
 /**
- * Filters controlling login and admin access for non-admin users.
+ * Filters affecting login.
  * 
- * @package LOOPIS_Theme
- * @subpackage Frontend
+ * Always included in functions.php
  */
-
-/**
- * Disable wp-admin for non-admin users
- */
-add_action( 'admin_init', function() {
-    if ( is_admin() && !current_user_can('manage_options') && !wp_doing_ajax() ) {
-        wp_redirect( home_url() );
-        exit;
-    }
-} );
 
 
 /**
@@ -27,9 +16,8 @@ add_action('login_init', function() {
     }
 });
 
-
 /**
- * Skips logout confirmation
+ * Skip logout confirmation
  * 
  * @return void
  */
@@ -48,7 +36,7 @@ function logout_without_confirm($action, $result)
 }
 
 /**
- * Lengthens login time (borrowed from web)
+ * Lengthen login time (borrowed from web)
  * 
  * @return int one year in time
  */
