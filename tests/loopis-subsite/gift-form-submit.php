@@ -10,7 +10,7 @@ foreach (array('file.php', 'media.php', 'image.php') as $file) {
     file_put_contents($fixture . '/wp-admin/includes/' . $file, "<?php\n");
 }
 define('ABSPATH', $fixture . '/');
-define('LOOPIS_SUBSITE_DIR', dirname(__DIR__, 3) . '/loopis-subsite');
+define('LOOPIS_SUBSITE_DIR', dirname(__DIR__, 2) . '/wp-content/themes/loopis-subsite');
 define('LOOPIS_SUBSITE_URI', 'https://example.test/theme');
 class WP_Error {
     private $message;

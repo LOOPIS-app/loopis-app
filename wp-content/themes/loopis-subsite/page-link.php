@@ -7,53 +7,16 @@
  * @subpackage Frontend
  */
 
-get_header();
+require_once LOOPIS_SUBSITE_DIR . '/includes/functions/user-extra/mail-unsubscribe.php';
+loopis_handle_unsubscribe_submission();
 
-// Get current user
-$user_id = absint( $_GET['uid'] ?? $_POST['uid'] ?? 0 );
+list( $user_id, $token ) = loopis_unsubscribe_link_data();
 
 // Get blog location
 $location = get_blog_details()->blogname ?? 'Sverige';
 
 // Get activity URL
 $activity_url = home_url('/activity/');
-
-// Get token for unsubscribing
-$token   = sanitize_text_field(
-    wp_unslash( $_GET['token'] ?? $_POST['token'] ?? '' )
-);
-
-if (
-    ! $user_id ||
-    ! $token ||
-    ! hash_equals( loopis_unsubscribe_token( $user_id ), $token )
-) {
-    return '<p>This link is invalid.</p>';
-}
-
-if ( 'POST' === $_SERVER['REQUEST_METHOD'] ) {
-    $nonce = sanitize_text_field(
-        wp_unslash( $_POST['_wpnonce'] ?? '' )
-    );
-
-    if ( ! wp_verify_nonce( $nonce, 'loopis_unsubscribe_' . $user_id ) ) {
-        return false;
-    }
-
-    if ( ! get_userdata( $user_id ) ) {
-        return false;
-    }
-    
-    loopis_unsubscribe_user($user_id);
-        $home_url = add_query_arg(
-        'mail_unsubscribed',
-        '1',
-         wp_get_referer()
-    );
-
-    wp_safe_redirect( $home_url );
-    exit;
-}
 
 $action_url = add_query_arg(
     [
@@ -62,6 +25,8 @@ $action_url = add_query_arg(
     ],
     get_permalink()
 );
+
+get_header();
 ?>
 
 <div class="page-padding">

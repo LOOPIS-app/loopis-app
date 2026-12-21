@@ -17,7 +17,7 @@ function update_post_meta($id, $key, $value) {
     $GLOBALS['image_test_posts'][$id][$key] = $value;
 }
 function delete_post_meta($id, $key) { unset($GLOBALS['image_test_posts'][$id][$key]); }
-require dirname(__DIR__, 3) . '/loopis-subsite/includes/functions/user-extra/gift-form-images.php';
+require dirname(__DIR__, 2) . '/wp-content/themes/loopis-subsite/includes/functions/user-extra/gift-form-images.php';
 
 function assert_image_test($condition, $message) {
     if (!$condition) { throw new RuntimeException($message); }

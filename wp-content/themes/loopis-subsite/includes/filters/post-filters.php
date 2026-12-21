@@ -4,6 +4,8 @@
  * 
  * Always included in functions.php
  * 
+ * TODO: The use of category "tips" is deprecated and should be removed in future updates.
+ * 
  * @package LOOPIS_Theme
  * @subpackage Frontend
  */
@@ -24,7 +26,7 @@ function exclude_hidden( $query ) {
     if ( !is_admin() ) {
         // Exclude categories on the home page, tag archives, and search results
         if ( ( $query->is_home() || $query->is_tag() || $query->is_search() ) && $query->is_main_query() ) {
-            $query->set( 'category__not_in', loopis_cats( ['fetched', 'removed', 'locker', 'disappeared', 'storage', 'paused', 'archived' ]) );
+            $query->set( 'category__not_in', loopis_cats( ['locker', 'fetched', 'removed', 'paused', 'archived', 'storage', 'disappeared', 'extracted', 'complaint', ]) );
         }
     }
 }
@@ -63,39 +65,3 @@ function limit_tags($terms) {
     return $terms;
 }
 add_filter('term_links-post_tag', 'limit_tags');
-
-/**
- * Change name 
- * 
- * @return str Name for front end display
- */
-add_filter( 'the_author', function ( $display_name ) {
-    global $authordata;
-
-    if ( isset( $authordata->ID ) ) {
-        return $authordata->display_name;
-    }
-
-    return $display_name;
-} );
-add_action( 'admin_post_loopis_save_mail_settings', 'loopis_save_mail_settings' );
-
-function loopis_save_mail_settings() {
-    if ( ! is_user_logged_in() ) {
-        wp_die( 'You must be logged in.' );
-    }
-
-    check_admin_referer( 'loopis_mail_settings', 'loopis_mail_settings_nonce' );
-
-    $user_id = get_current_user_id();
-
-    if ( isset( $_POST['tips'] ) && 'yes' === sanitize_text_field( wp_unslash( $_POST['tips'] ) ) ) {
-        loopis_resubscribe_user( $user_id );
-    } else {
-        loopis_unsubscribe_user( $user_id );
-    }
-
-    // Return to the settings view on this site.
-    wp_safe_redirect( home_url( '/activity/?view=settings-subsite&saved=1' ) );
-    exit;
-}

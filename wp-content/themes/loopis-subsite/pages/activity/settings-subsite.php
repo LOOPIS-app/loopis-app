@@ -38,7 +38,7 @@ $settings_url = add_query_arg(
 <div class="loopis-form-wrapper">
   <form class="loopis-form"
       method="post"
-      action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+      action="<?php echo esc_url( $settings_url ); ?>">
 
     <input type="hidden" name="action" value="loopis_save_mail_settings">
     <?php wp_nonce_field( 'loopis_mail_settings', 'loopis_mail_settings_nonce' ); ?>

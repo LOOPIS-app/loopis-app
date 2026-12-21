@@ -12,6 +12,7 @@ function get_post_meta($id, $key = '', $single = false) {
 function wp_insert_post($post) { return 20; }
 function is_wp_error($value) { return false; }
 function loopis_ledger_add_post(...$args) {}
+function loopis_get_mail() {}
 function current_time($format) { return '2026-11-16 12:00:00'; }
 function get_post_thumbnail_id($id) { return 101; }
 function set_post_thumbnail($id, $image) { $GLOBALS['forward_test_thumbnail'] = array($id, $image); }
@@ -35,7 +36,7 @@ function wp_safe_redirect($url) {
     throw new RuntimeException('forward_test_complete');
 }
 
-$theme = dirname(__DIR__, 3) . '/loopis-subsite/includes/functions/user-extra/post-action-forward.php';
+$theme = dirname(__DIR__, 2) . '/wp-content/themes/loopis-subsite/includes/functions/user-extra/post-action-forward.php';
 require $theme;
 try {
     action_forward(10);
