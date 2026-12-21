@@ -58,6 +58,7 @@ function action_book_locker(int $post_id) {
  * User clicks book to fetch at custom location
  */
 function action_book_custom(int $post_id) {
+    loopis_get_mail();
     // Check economy
     $fetcher = get_current_user_id();
     $coins = (int) get_user_meta($fetcher,'loopis_balance', true);
