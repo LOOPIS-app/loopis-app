@@ -11,6 +11,9 @@ php tests/loopis-subsite/post-forward.php
 php tests/loopis-subsite/gift-form-images.php
 php tests/loopis-subsite/mail-settings-submit.php
 php tests/loopis-subsite/mail-unsubscribe.php
+for mode in year all empty; do
+    php tests/loopis-subsite/location-stats.php "$mode"
+done
 for mode in create reorder rotate upload-failure invalid stale; do
     php tests/loopis-subsite/gift-form-submit.php "$mode"
 done
@@ -18,6 +21,7 @@ done
 
 The `post-forward.php` test checks forwarded-post image reuse logic.
 The `gift-form-images.php` test validates gift-form image selection.
+The `location-stats.php` test checks the recent other-location post list.
 The `gift-form-submit.php` test covers form submission with modes for creating,
 reordering, rotating, and handling image upload failures, invalid input, and
 stale data. A successful run prints a `... passed` message; failures throw an

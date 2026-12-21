@@ -16,10 +16,12 @@ if (!defined('ABSPATH')) {
 <div class="span-list">
 <span class="mega-link"><a href="<?php echo esc_url( add_query_arg(array('view' => 'pages/stats/pages/posts'), $admin_url) ); ?>">🎁 Annonser</a></span>
 <span class="big-link"><a href="<?php echo esc_url( add_query_arg(array('view' => 'pages/stats/pages/charts'), $admin_url) ); ?>">📈 Diagram</a></span>
+<span class="big-link"><a href="<?php echo esc_url( add_query_arg(array('view' => 'pages/stats/pages/location'), $admin_url) ); ?>"><i class="fas fa-walking"></i> Överlämningar</a></span>
 <span class="big-link"><a href="<?php echo esc_url( add_query_arg('view', 'pages/stats/pages/categories', $admin_url) ); ?>">🚦 Kategorier</a></span>
 <span class="big-link"><a href="<?php echo esc_url( add_query_arg(array('view' => 'pages/stats/pages/tags'), $admin_url) ); ?>">#⃣ Taggar</a></span>
 <span class="big-link"><a href="<?php echo esc_url( add_query_arg('view', 'pages/stats/pages/archived', $admin_url) ); ?>">🕸 Inaktiva</a></span>
 <span class="big-link"><a href="<?php echo esc_url( add_query_arg(array('view' => 'pages/stats/pages/current'), $admin_url) ); ?>">⌚ Just nu</a></span>
+
 <br>
 <h3>👤 Användare</h3>
 <hr>
