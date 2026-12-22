@@ -1,6 +1,6 @@
 <?php
 /**
- * Send a tips mail to all users in the area.
+ * Send a tips mail to all users with the role 'member' in the current blog.
  * 
  */
 
@@ -33,14 +33,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['mail-test'])) {
     $message = sanitize_textarea_field(wp_unslash($_POST['message'] ?? ''));
     $subject = sanitize_text_field(wp_unslash($_POST['subject'] ?? ''));
     $recipients = sanitize_text_field(wp_unslash($_POST['recipients'] ?? ''));
-    if(!function_exists('loopis_send_en_masse_images')){
+    if(!function_exists('loopis_mass_mail_tips_send')){
         loopis_get_mail();
     }
     
     if ($recipients === '1') {
-        loopis_send_en_masse_images($message, $subject);
+        loopis_mass_mail_tips_send($message, $subject);
     } else {
-        loopis_send_en_masse_images_test($message, $subject);
+        loopis_mass_mail_tips_test($message, $subject);
     }
     // Redirect so refreshing the result page won't resubmit the form.
     wp_safe_redirect(add_query_arg('mail_sent', '1', wp_get_referer()));
@@ -66,19 +66,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['mail-save'])) {
     exit;
 }
 
+// Get the list of unsubscribed user IDs
 $unsubscribed_ids = loopis_get_setting('unsubscribed_mail_ids', []);
 $unsubscribed_ids = is_array($unsubscribed_ids)
     ? array_map('absint', $unsubscribed_ids)
     : [];
 
+// Get the count of members for the current site
 $query = new WP_User_Query([
     'blog_id'     => get_current_blog_id(),
+    'role'        => 'member',
     'exclude'     => $unsubscribed_ids,
     'count_total' => true,
     'fields'      => 'ID',
 ]);
 
 $user_count = $query->get_total();
+
+
 $current_user_email = wp_get_current_user()->user_email;
 $message = $_POST['message'] ?? loopis_get_setting('mail_tips_message');
 $subject = $_POST['subject'] ?? loopis_get_setting('mail_tips_subject');
@@ -86,7 +91,7 @@ $subject = $_POST['subject'] ?? loopis_get_setting('mail_tips_subject');
     <h1>💌 Skicka tipsmail</h1>
     <hr>
     <p class="small">💡 Här skriver och skickar du ett tipsmail.</p>
-    <p><span class="mega-link"><a href="<?php echo esc_url( add_query_arg('view', 'pages/tipsmail-posts', $admin_url) ); ?>">📌 Välj annonser</a></span></p>
+    <p><span class="mega-link"><a href="<?php echo esc_url( add_query_arg('view', 'pages/mass-mail-tips-posts', $admin_url) ); ?>">📌 Välj annonser</a></span></p>
 
     <div class="loopis-form-wrapper">
     <form id="email-form" class="loopis-form" method="post">

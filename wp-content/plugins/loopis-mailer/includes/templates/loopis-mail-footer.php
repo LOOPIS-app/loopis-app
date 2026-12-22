@@ -38,7 +38,7 @@ function loopis_mail_footer(string $text = ''): string {
 
 
 
-function loopis_weekly_mail_footer(int $user_id): string {
+function loopis_mail_tips_footer(int $user_id): string {
     $location = get_blog_details()->blogname ?? 'Sverige';
     $location_url = get_blog_details()->siteurl ?? 'https://loopis.app';
     $html =  '<div style="margin: 0 auto; padding: 0px; text-align: center; font-size: 16px;">

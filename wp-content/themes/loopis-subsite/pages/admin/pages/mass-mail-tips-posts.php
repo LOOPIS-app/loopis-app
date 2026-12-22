@@ -71,7 +71,7 @@ if (isset($_GET['empty_mail_tips'])) {
 <hr>
 <p class="small">💡 Här väljer du annonser för tipsmail.</p>
 
-<p><span class="mega-link"><a href="<?php echo esc_url( add_query_arg('view', 'pages/tipsmail', $admin_url) ); ?>">💌 Skicka tipsmejl</a></span></p>
+<p><span class="mega-link"><a href="<?php echo esc_url( add_query_arg('view', 'pages/mass-mail-tips', $admin_url) ); ?>">💌 Skicka tipsmejl</a></span></p>
 
 <?php get_template_part('templates/forms/search-form-sql'); ?>
 <div class="columns">
