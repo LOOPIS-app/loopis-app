@@ -89,6 +89,7 @@ if (!defined('ABSPATH')) {
 <h3>🛠 Mer</h3>
 <hr>
 <div class="span-list">
+    <span class="mega-link"><a href="<?php echo esc_url( add_query_arg('view', 'pages/mass-mail', $admin_url) ); ?>">✉️ Skicka infomail</a></span>
     <span class="mega-link"><a href="<?php echo esc_url( add_query_arg('view', 'pages/access', $admin_url) ); ?>">🚧 Tillgång</a></span>
     <span class="mega-link"><a href="<?php echo esc_url(home_url('/stats')); ?>">📊 Postområden</a></span>
 </div> 

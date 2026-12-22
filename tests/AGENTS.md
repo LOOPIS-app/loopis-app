@@ -12,7 +12,8 @@ This folder is the central home for tests run from the `loopis-app` monorepo roo
 - **loopis-webmaster:** plugin loading, image conversion and cleanup, WebP metadata, Move User
   and the table editor. See [test commands and prerequisites](./loopis-webmaster/README.md).
 - **loopis-subsite:** forwarded-post image reuse, gift-form image selection,
-  mail-settings submission, and unsubscribe links. See
+  mail-settings submission, tips-mail recipients, role-based mass-mail dispatch,
+  and unsubscribe links. See
   [test commands](./loopis-subsite/README.md).
 
 The current tests are standalone PHP regression scripts, designed by Copilot.

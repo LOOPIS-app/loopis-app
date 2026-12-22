@@ -1,6 +1,6 @@
 <?php
 /**
- * Sending of the tips mail en masse
+ * Tips mass-mail sending.
  */
 
 if (!defined('ABSPATH')) {
@@ -9,44 +9,8 @@ if (!defined('ABSPATH')) {
 
 require_once __DIR__ . '/loopis-mail-formatting.php';
 
-
-// Big mailer, no images, standard format  
-function loopis_send_en_masse(string $mail_content, string $mail_subject){
-    $batch_size = 50;
-    $offset = 0;
-
-
-    do {
-        $users = get_users([
-            'number'     => $batch_size,
-            'blog_id' => get_current_blog_id(),
-            'offset'     => $offset,
-            'orderby'    => 'ID',
-            'order'      => 'ASC',
-        ]);
-
-        foreach ($users as $user) {
-            $sent = wp_mail(
-                $user->user_email,
-                $mail_subject,
-                $mail_content . loopis_mail_footer(),
-                loopis_mail_headers()
-            );
-
-            if (!$sent) {
-                error_log('WordPress could not send to subscriber ID ' . $user->id);
-            }
-        }
-
-        usleep(100000);
-
-        $offset += $batch_size;
-    } while (count($users) === $batch_size);
-
-}
-
-// Test the weekly mail  
-function loopis_send_en_masse_images_test(string $mail_content, string $mail_subject){
+// Test the mail  
+function loopis_mass_mail_tips_test(string $mail_content, string $mail_subject){
     $user = wp_get_current_user(); 
     $safe_mail_content = loopis_mail_paragraphs($mail_content);
     $limit = 15;
@@ -75,7 +39,7 @@ function loopis_send_en_masse_images_test(string $mail_content, string $mail_sub
         0,
         $limit);
 
-    $mail = $base_mail . loopis_mail_tip_images($posts_slice) . '</div>' . loopis_weekly_mail_footer($user->id);
+    $mail = $base_mail . loopis_mail_tip_images($posts_slice) . '</div>' . loopis_mail_tips_footer($user->id);
 
     $sent = wp_mail(
         $user->user_email,
@@ -91,8 +55,8 @@ function loopis_send_en_masse_images_test(string $mail_content, string $mail_sub
 }
 
 
-// Big mailer, with tip images, weekly mail format  
-function loopis_send_en_masse_images(string $mail_content, string $mail_subject){
+// Send the mail
+function loopis_mass_mail_tips_send(string $mail_content, string $mail_subject){
     $safe_mail_content = loopis_mail_paragraphs($mail_content);
 
     $location = get_blog_details()->blogname ?? 'Sverige';
@@ -123,7 +87,7 @@ function loopis_send_en_masse_images(string $mail_content, string $mail_subject)
 
     $unsubscribed_ids = loopis_get_setting('unsubscribed_mail_ids', []);
     $unsubscribed_ids = is_array($unsubscribed_ids)
-        ? array_map('intval', $unsubscribed_ids)
+        ? array_map('absint', $unsubscribed_ids)
         : [];
 
 
@@ -139,8 +103,8 @@ function loopis_send_en_masse_images(string $mail_content, string $mail_subject)
 
         $users = get_users([
             'exclude'    => $unsubscribed_ids,
-            'role__not_in' => ['member_earlier'],
-            'blog_id' => get_current_blog_id(),
+            'role'       => 'member',
+            'blog_id'    => get_current_blog_id(),
             'number'     => $batch_size,
             'offset'     => $offset,
             'orderby'    => 'ID',
@@ -151,7 +115,7 @@ function loopis_send_en_masse_images(string $mail_content, string $mail_subject)
             $sent = wp_mail(
                 $user->user_email,
                 $mail_subject,
-                $mail . loopis_weekly_mail_footer($user->id),
+                $mail . loopis_mail_tips_footer($user->id),
                 loopis_mail_headers()
             );
 
@@ -197,6 +161,3 @@ function loopis_mail_tip_images(array $posts_slice){
     $html .= '</div>';
     return $html;
 }
-
-
-        
