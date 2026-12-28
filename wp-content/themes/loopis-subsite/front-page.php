@@ -40,8 +40,8 @@ get_header(); ?>
         include LOOPIS_SUBSITE_DIR . '/includes/output/front-page/front-news.php';
         }
 
-    // Tips for everyone
-        include LOOPIS_SUBSITE_DIR . '/includes/output/front-page/front-tips.php';
+    // Tips for everyone (fix a setting for customizing and activating this section)
+       // include LOOPIS_SUBSITE_DIR . '/includes/output/front-page/front-tips.php';
 
     $all_tags = get_terms( array('taxonomy' => 'post_tag', 'hide_empty' => false,));
 
