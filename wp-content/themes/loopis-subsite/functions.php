@@ -58,6 +58,11 @@ function loopis_subsite_load_files() {
     loopis_subsite_include_folder('/shortcodes');
     loopis_subsite_include_folder('/functions/everyone');
 
+    // For webmaster
+    if (current_user_can('manage_options')) {
+        loopis_subsite_include_folder('/webmaster');
+    }
+
     // For user
     if (is_user_logged_in()) { 
         loopis_subsite_include_folder('/functions/user');

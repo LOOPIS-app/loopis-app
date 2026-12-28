@@ -35,7 +35,7 @@ $area_members_count = subsite_member_count($area_blog_id);
 
 <!-- Existing area -->
 <div class="columns">
-    <div class="column1"><h3>📍 Mitt område</h3></div>
+    <div class="column1"><h3>⏳ Mitt område...</h3></div>
     <div class="column2"><a href="<?php echo esc_url( home_url( '/areas/' ) ); ?>">→ Visa alla</a></div>
 </div>
 <hr>
@@ -69,7 +69,7 @@ $postarea_members_count = get_postarea_member_count($user_postarea);
 
 <!-- Requested area -->
 <div class="columns">
-    <div class="column1"><h3>📍 Mitt område...</h3></div>
+    <div class="column1"><h3>⏳ Mitt område...</h3></div>
     <div class="column2"><a href="<?php echo esc_url( home_url( '/areas/' ) ); ?>">→ Visa aktiva</a></div>
 </div>
 <hr>
@@ -88,6 +88,6 @@ $postarea_members_count = get_postarea_member_count($user_postarea);
 
 <?php
 // Debug for following up this new functionality
-error_log('PENDING: ' . esc_html(get_userdata($user_id)->user_login) . ' (ID: ' . $user_id . ') is viewing areas-pending.php...');
+error_log('PENDING: ' . esc_html(get_userdata($user_id)->user_login) . ' (ID: ' . $user_id . ') is viewing area-pending.php...');
 error_log('PENDING: >>> User has post_area "' . $user_postarea . '" and matching blog_post was ' . ($blog_post ? 'found' : 'not found'));
 ?>

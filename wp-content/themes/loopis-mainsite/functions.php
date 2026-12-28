@@ -72,6 +72,11 @@ function loopis_mainsite_load_files() {
     loopis_mainsite_include_folder('/filters', LOOPIS_MAINSITE_DIR);
     loopis_mainsite_include_folder('/functions/payment', LOOPIS_MAINSITE_DIR);
 
+    // For webmaster
+    if (current_user_can('manage_options')) {
+        loopis_mainsite_include_folder('/webmaster', LOOPIS_SUBSITE_DIR);
+    }
+
     if (is_user_logged_in()) { 
         // For user
         loopis_mainsite_include_folder('/functions/user', LOOPIS_SUBSITE_DIR);

@@ -56,5 +56,5 @@ echo '<br>';
 if ($count_pending == 0) {
     echo '✅ 0 ej aktiverade';
 } else {
-    echo '⏳ ' . $count_pending . ' ej aktiverade';
+    echo '📋 ' . $count_pending . ' ej aktiverade';
 }

@@ -33,13 +33,13 @@ get_header(); ?>
             // Member with no primary blog
             if ( empty($user_primary_blog) ) {
                 include LOOPIS_MAINSITE_DIR . '/includes/output/front-page/area-selection.php';
-                include LOOPIS_MAINSITE_DIR . '/includes/output/front-page/areas-pending.php';
+                include LOOPIS_MAINSITE_DIR . '/includes/output/front-page/area-pending.php';
                 include LOOPIS_MAINSITE_DIR . '/includes/output/faq/faq-member.php';
             }
 
             // Member with the mainsite as primary blog
             elseif ( $user_primary_blog == 1 ) {
-                include LOOPIS_MAINSITE_DIR . '/includes/output/front-page/areas-pending.php';
+                include LOOPIS_MAINSITE_DIR . '/includes/output/front-page/area-pending.php';
                 include LOOPIS_MAINSITE_DIR . '/includes/output/faq/faq-member.php';
             }
 
@@ -52,7 +52,7 @@ get_header(); ?>
 
         // Member-pending
         elseif (array_intersect(array('member_pending', 'member_earlier', 'member_archived'), $user_roles)) {
-            include LOOPIS_MAINSITE_DIR . '/includes/output/front-page/areas-pending.php';    
+            include LOOPIS_MAINSITE_DIR . '/includes/output/front-page/area-pending.php';    
             include LOOPIS_MAINSITE_DIR . '/includes/output/faq/faq-member-pending.php';
         }
 

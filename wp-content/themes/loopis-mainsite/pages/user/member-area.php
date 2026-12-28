@@ -2,6 +2,8 @@
 /**
  * User page area selector
  * 
+ * $user_primary_blog and $user_roles are passed from page-user.php
+ * 
  * Dynamic content of page-user.php
  * Reached on /user/?view=member-area
  */
@@ -55,10 +57,10 @@ if (in_array('member', $user_roles, true)) : ?>
     // Member with the mainsite as primary blog
     } elseif ( $user_primary_blog == '1' ) {  ?>
         <div class="loopis-message warning">
-        <h5>⚠️ Innan du väljer!</h5>
+        <h5>⚠️ Innan du väljer</h5>
         <hr>
         <p><b>Välj bara ett område om du vill använda det!</b></p>
-        <p>Du ska kunna hämta och lämna saker i ditt område inom 1-3 dygn.</p>
+        <p>Du ska kunna hämta och lämna saker inom 1-3 dygn.</p>
         </div>
         <?php
         include_once LOOPIS_MAINSITE_DIR . '/includes/forms/area-selector.php';

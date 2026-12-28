@@ -41,11 +41,11 @@ if (!defined('ABSPATH')) {
 
 <!-- Pending members count -->
 <?php if (current_user_can('loopis_admin') || current_user_can('loopis_board') || current_user_can('loopis_economy')) : ?>
-    <div class="wrapped link" onclick="location.href='<?php echo esc_url( add_query_arg('view', 'pages/members', $admin_url) ); ?>'">
-        <h5>🎉 Nya medlemmar</h5>
+    <div class="wrapped link" onclick="location.href='<?php echo esc_url( add_query_arg('view', 'pages/users-new', $admin_url) ); ?>'">
+        <h5>👥 Nya användare</h5>
         <hr>
         <p>
-            <?php include __DIR__ . '/panels/members.php'; ?>
+            <?php include __DIR__ . '/panels/users-new.php'; ?>
         </p>
     </div>
 <?php endif; ?>

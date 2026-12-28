@@ -9,6 +9,8 @@ This folder is the central home for tests run from the `loopis-app` monorepo roo
   sample images. See [test commands](./loopis-develooper/README.md).
 - **loopis-admin:** plugin loading across frontend, main-site and subsite contexts.
   See [test commands](./loopis-admin/README.md).
+- **loopis-mainsite:** pending-user area reset. See
+  [test commands](./loopis-mainsite/README.md).
 - **loopis-webmaster:** plugin loading, image conversion and cleanup, WebP metadata, Move User
   and the table editor. See [test commands and prerequisites](./loopis-webmaster/README.md).
 - **loopis-subsite:** forwarded-post image reuse, gift-form image selection,
