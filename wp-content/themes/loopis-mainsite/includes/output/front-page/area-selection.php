@@ -16,7 +16,7 @@ if ( loopis_has_special_invite_cookie() ) {
     loopis_process_special_invite_cookie();
 } 
 
-// Show welcome message if no primary blog is selected
+// Show welcome message if primary blog is not yet set
 if ( empty($user_primary_blog) ) { ?>
 <h3>💚 Välkommen!</h3>
 <hr>
@@ -37,7 +37,8 @@ $blog_post = !empty($blog_posts) ? $blog_posts[0] : null;
 
 // Blog post found?
 if ($blog_post) { ?>
-    <p>LOOPIS finns i <b><?php echo esc_html($user_postarea); ?></b>! För att använda det:<br>
+    <p>LOOPIS finns i <b><?php echo esc_html($user_postarea); ?></b>!<br>
+    För att börja loopa:<br>
     <span class="mega-link"><a href="<?php echo esc_url(home_url('/user/?view=member-area')); ?>">📍 Välj område</a></span></p> 
 <?php } else { ?>
     <p>LOOPIS finns inte i <b><?php echo esc_html($user_postarea); ?></b> ännu.<br>
