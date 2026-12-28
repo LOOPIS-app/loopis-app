@@ -22,8 +22,11 @@ wp_enqueue_script('loopis-tabs', LOOPIS_SUBSITE_URI . '/assets/js/tabs.js', arra
             <a href="#" class="tab-link" data-tab="tab-info">👤</a>
             <a href="#" class="tab-link" data-tab="tab-activity">🧮</a>
             <a href="#" class="tab-link" data-tab="tab-ledger">📕</a>
+            <a href="#" class="tab-link" data-tab="tab-areas">📍</a>
+            <?php if (!is_main_site()) : ?>
             <a href="#" class="tab-link" data-tab="tab-posts">🎁</a>
             <a href="#" class="tab-link" data-tab="tab-support">🛟</a>
+            <?php endif; ?>
         </nav>
     </div><!--tab-nav-->
 
@@ -32,14 +35,12 @@ wp_enqueue_script('loopis-tabs', LOOPIS_SUBSITE_URI . '/assets/js/tabs.js', arra
         <!-- Info Tab -->
         <div id="tab-info" class="tab-panel">
         <p class="small">💡 <?php echo $first_name;?>s användardata.</p>
-
             <?php include LOOPIS_MAINSITE_DIR . '/includes/output/user-data/user-account.php'; ?>
+            <?php include LOOPIS_MAINSITE_DIR . '/includes/output/user-data/user-areas.php'; ?>
             <?php include LOOPIS_MAINSITE_DIR . '/includes/output/user-data/member-registry.php'; ?>
+            <?php if (!is_main_site()) : ?>
             <?php include LOOPIS_MAINSITE_DIR . '/includes/output/user-data/user-stats.php'; ?>
-            <h7>📒 <?php echo $first_name;?>s betalningar</h7>
-            <hr>
-            <?php include LOOPIS_MAINSITE_DIR . '/includes/output/user-data/user-payments.php'; ?>
-
+            <?php endif; ?>
         </div><!--tab-panel-->
 
         <!-- Activity Tab -->
@@ -48,6 +49,9 @@ wp_enqueue_script('loopis-tabs', LOOPIS_SUBSITE_URI . '/assets/js/tabs.js', arra
             <h7>🧮 <?php echo $first_name;?>s aktivitet</h7>
             <hr>
             <?php include LOOPIS_MAINSITE_DIR . '/includes/output/user-data/user-activity.php'; ?>
+            <h7>📒 <?php echo $first_name;?>s betalningar</h7>
+            <hr>
+            <?php include LOOPIS_MAINSITE_DIR . '/includes/output/user-data/user-payments.php'; ?>
         </div>
 
         <!-- Ledger Tab -->
@@ -56,28 +60,27 @@ wp_enqueue_script('loopis-tabs', LOOPIS_SUBSITE_URI . '/assets/js/tabs.js', arra
             <?php include LOOPIS_MAINSITE_DIR . '/includes/output/user-data/user-ledger.php'; ?>
         </div>
 
-        
+        <!-- Areas Tab -->
+        <div id="tab-areas" class="tab-panel">
+            <p class="small">💡 <?php echo $first_name;?>s områden.</p>
+            <?php include LOOPIS_MAINSITE_DIR . '/includes/output/user-data/user-areas-posts.php'; ?>
+        </div>
+
+        <?php if (!is_main_site()) : ?>
+            
         <!-- Posts Tab -->
         <div id="tab-posts" class="tab-panel">
             <p class="small">💡 <?php echo $first_name;?>s annonser och paxningar.</p>
-            <?php if (is_main_site()) : ?>
-            <p>Användarens annonser är inte tillgängliga på LOOPIS startsida.</p>
-            <p>Gå till användarens område: <span class="big-link white">📍<?php include LOOPIS_MAINSITE_DIR . '/includes/output/user-data/user-primary-blog-link.php'; ?></span></p>
-            <?php else : ?>
             <?php include LOOPIS_MAINSITE_DIR . '/includes/output/user-data/user-posts.php'; ?>
-            <?php endif; ?>
         </div>
 
         <!-- Support Tab -->
         <div id="tab-support" class="tab-panel">
             <p class="small">💡 <?php echo $first_name;?>s supportfrågor.</p>
-            <?php if (is_main_site()) : ?>
-            <p>Användarens foruminlägg är inte tillgängliga på LOOPIS startsida.</p>
-            <p>Gå till användarens område: <span class="big-link white">📍<?php include LOOPIS_MAINSITE_DIR . '/includes/output/user-data/user-primary-blog-link.php'; ?></span></p>
-            <?php else : ?>
             <?php include LOOPIS_MAINSITE_DIR . '/includes/output/user-data/user-posts-support.php'; ?>
-            <?php endif; ?>
         </div>
+
+        <?php endif; ?>
 
     </div><!--tab-content-->
 
