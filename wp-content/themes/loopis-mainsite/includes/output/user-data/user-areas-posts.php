@@ -61,6 +61,19 @@ $args = array(
     ),
 );
 
+$switched_to_main_site = get_current_blog_id() !== get_main_site_id();
+$post_global_names = array( 'post', 'id', 'authordata', 'currentday', 'currentmonth', 'page', 'pages', 'multipage', 'more', 'numpages' );
+$saved_post_globals = array();
+if ( $switched_to_main_site ) {
+    foreach ( $post_global_names as $post_global ) {
+        if ( array_key_exists( $post_global, $GLOBALS ) ) {
+            $saved_post_globals[ $post_global ] = $GLOBALS[ $post_global ];
+        }
+    }
+    switch_to_blog( get_main_site_id() );
+}
+
+try {
 $the_query = new WP_Query( $args );
 
 // Count total posts for the current user's accessible areas.
@@ -87,11 +100,32 @@ if ( $the_query->have_posts() ) {
 <div class="post-list">
     <?php if ( $the_query->have_posts() ) { ?>
         <?php while ( $the_query->have_posts() ) { $the_query->the_post(); ?>
-            <?php get_template_part( 'templates/post-list/area-post-user', null, array( 'user_id' => $user_id ) ); ?>
+            <?php
+            if ( $switched_to_main_site ) {
+                load_template( LOOPIS_MAINSITE_DIR . '/templates/post-list/area-post-user.php', false, array( 'user_id' => $user_id ) );
+            } else {
+                get_template_part( 'templates/post-list/area-post-user', null, array( 'user_id' => $user_id ) );
+            }
+            ?>
         <?php } ?>
     <?php } else { ?>
     <p>💢 <?php echo $first_name;?> är inte ansluten till något område just nu.</p>
     <?php } ?>
 </div><!--post-list-->
 
-<?php wp_reset_postdata();
+<?php
+} finally {
+    if ( $switched_to_main_site ) {
+        restore_current_blog();
+    }
+    wp_reset_postdata();
+    if ( $switched_to_main_site ) {
+        foreach ( $post_global_names as $post_global ) {
+            if ( array_key_exists( $post_global, $saved_post_globals ) ) {
+                $GLOBALS[ $post_global ] = $saved_post_globals[ $post_global ];
+            } else {
+                unset( $GLOBALS[ $post_global ] );
+            }
+        }
+    }
+}

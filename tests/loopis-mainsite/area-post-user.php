@@ -8,6 +8,9 @@ $GLOBALS['area_test_stack'] = array();
 $GLOBALS['area_test_post'] = 101;
 $GLOBALS['area_test_count_calls'] = array();
 $GLOBALS['area_test_fetched_calls'] = array();
+$GLOBALS['area_test_list_query_blogs'] = array();
+$GLOBALS['area_test_reset_blogs'] = array();
+$GLOBALS['area_test_template_paths'] = array();
 $GLOBALS['area_test_sites'] = array(
     2 => (object) array( 'blog_id' => 2, 'archived' => 0, 'spam' => 0, 'deleted' => 0 ),
     3 => (object) array( 'blog_id' => 3, 'archived' => 0, 'spam' => 0, 'deleted' => 0 ),
@@ -32,27 +35,42 @@ class WP_Query {
                 }
             }
         } else {
-            $this->posts = array( 101, 102 );
+            $GLOBALS['area_test_list_query_blogs'][] = $GLOBALS['area_test_blog'];
+            $this->posts = 1 === $GLOBALS['area_test_blog'] ? array( 101, 102 ) : array();
         }
     }
     public function have_posts() { return $this->index < count( $this->posts ); }
-    public function the_post() { $GLOBALS['area_test_post'] = $this->posts[ $this->index++ ]; }
+    public function the_post() {
+        $GLOBALS['area_test_post'] = $this->posts[ $this->index++ ];
+        $GLOBALS['post'] = (object) array( 'ID' => $GLOBALS['area_test_post'] );
+        $GLOBALS['id'] = $GLOBALS['area_test_post'];
+        $GLOBALS['authordata'] = 'area author';
+    }
 }
 function is_super_admin( $user_id ) { return 42 === $user_id; }
 function get_sites( $args ) { return array( $GLOBALS['area_test_sites'][2], $GLOBALS['area_test_sites'][3] ); }
 function is_main_site( $site_id ) { return 1 === $site_id; }
+function get_current_blog_id() { return $GLOBALS['area_test_blog']; }
+function get_main_site_id() { return 1; }
 function get_template_part( $slug, $name = null, $args = array() ) {
     if ( 'templates/post-list/area-post-user' !== $slug ) {
         throw new RuntimeException( 'Unexpected template part.' );
     }
     include LOOPIS_MAINSITE_DIR . '/' . $slug . '.php';
 }
-function wp_reset_postdata() {}
+function load_template( $_template_file, $load_once = true, $args = array() ) {
+    $GLOBALS['area_test_template_paths'][] = $_template_file;
+    include $_template_file;
+}
+function wp_reset_postdata() {
+    $GLOBALS['area_test_reset_blogs'][] = $GLOBALS['area_test_blog'];
+    $GLOBALS['area_test_post'] = $GLOBALS['area_test_original_post'];
+}
 function get_the_ID() { return $GLOBALS['area_test_post']; }
 function get_post_meta( $post_id, $key, $single ) {
     return 'area_blog_id' === $key ? $GLOBALS['area_test_meta'][ $post_id ] : 'area';
 }
-function home_url( $path ) { return 'https://example.test' . $path; }
+function home_url( $path ) { return 'https://site' . $GLOBALS['area_test_blog'] . '.example.test' . $path; }
 function get_site( $site_id ) { return $GLOBALS['area_test_sites'][ $site_id ] ?? null; }
 function get_blog_details( $site_id, $all ) { return get_site( $site_id ); }
 function switch_to_blog( $site_id ) {
@@ -89,6 +107,7 @@ function render_area_template( $post_id, $args ) {
 function render_area_list() {
     $user_id = 42;
     $first_name = 'User';
+    $GLOBALS['area_test_original_post'] = $GLOBALS['area_test_post'];
     ob_start();
     try {
         include LOOPIS_MAINSITE_DIR . '/includes/output/user-data/user-areas-posts.php';
@@ -119,16 +138,42 @@ if ( 1 !== $GLOBALS['area_test_blog'] || ! empty( $GLOBALS['area_test_stack'] ) 
     throw new RuntimeException( 'The original site context was not restored.' );
 }
 
+$GLOBALS['area_test_blog'] = 7;
+$GLOBALS['area_test_post'] = 999;
+$GLOBALS['post'] = null;
+$GLOBALS['id'] = 999;
+unset( $GLOBALS['authordata'] );
+$GLOBALS['area_test_count_calls'] = array();
+$GLOBALS['area_test_fetched_calls'] = array();
+$output = render_area_list();
+if ( strpos( $output, '💚 7 annonser' ) === false || strpos( $output, '💚 4 annonser' ) === false
+    || strpos( $output, 'https://site1.example.test/area/' ) === false
+    || $GLOBALS['area_test_list_query_blogs'] !== array( 1, 1 )
+    || $GLOBALS['area_test_count_calls'] !== array( array( 2, 42, 'post' ), array( 3, 42, 'post' ) )
+    || $GLOBALS['area_test_template_paths'] !== array(
+        LOOPIS_MAINSITE_DIR . '/templates/post-list/area-post-user.php',
+        LOOPIS_MAINSITE_DIR . '/templates/post-list/area-post-user.php',
+    ) ) {
+    throw new RuntimeException( 'A subsite must render main-site area posts using the mainsite template.' );
+}
+if ( 7 !== $GLOBALS['area_test_blog'] || 999 !== $GLOBALS['area_test_post']
+    || ! array_key_exists( 'post', $GLOBALS ) || null !== $GLOBALS['post'] || 999 !== $GLOBALS['id']
+    || array_key_exists( 'authordata', $GLOBALS ) || ! empty( $GLOBALS['area_test_stack'] )
+    || $GLOBALS['area_test_reset_blogs'] !== array( 1, 7 ) ) {
+    throw new RuntimeException( 'The calling subsite and post data must be restored.' );
+}
+
+$GLOBALS['area_test_blog'] = 1;
 $GLOBALS['area_test_count_calls'] = array();
 $GLOBALS['area_test_fetched_calls'] = array();
 foreach ( array( 103, 104, 105 ) as $post_id ) {
     $unavailable = render_area_template( $post_id, array( 'user_id' => 42 ) );
-    if ( strpos( $unavailable, '💚 –' ) === false || strpos( $unavailable, '✅ –' ) === false ) {
-        throw new RuntimeException( 'Unavailable sites must not show a misleading count.' );
+    if ( strpos( $unavailable, '💚 0' ) === false || strpos( $unavailable, '✅ 0' ) === false ) {
+        throw new RuntimeException( 'Unavailable sites must show the default counts.' );
     }
 }
 $missing_user = render_area_template( 101, array() );
-if ( strpos( $missing_user, '💚 –' ) === false || strpos( $missing_user, '✅ –' ) === false
+if ( strpos( $missing_user, '💚 0' ) === false || strpos( $missing_user, '✅ 0' ) === false
     || $GLOBALS['area_test_count_calls'] !== array() || $GLOBALS['area_test_fetched_calls'] !== array() ) {
     throw new RuntimeException( 'Invalid site or user IDs must not trigger a count on the current site.' );
 }
@@ -144,6 +189,21 @@ try {
 }
 if ( 1 !== $GLOBALS['area_test_blog'] || ! empty( $GLOBALS['area_test_stack'] ) ) {
     throw new RuntimeException( 'The site context must be restored even when counting fails.' );
+}
+
+$GLOBALS['area_test_blog'] = 7;
+$GLOBALS['area_test_post'] = 999;
+try {
+    render_area_list();
+    throw new RuntimeException( 'The area list error was not propagated.' );
+} catch ( RuntimeException $error ) {
+    if ( 'Count failed.' !== $error->getMessage() ) {
+        throw $error;
+    }
+}
+if ( 7 !== $GLOBALS['area_test_blog'] || 999 !== $GLOBALS['area_test_post']
+    || ! empty( $GLOBALS['area_test_stack'] ) || end( $GLOBALS['area_test_reset_blogs'] ) !== 7 ) {
+    throw new RuntimeException( 'The calling context must be restored if rendering fails.' );
 }
 
 echo "Area user post count test passed.\n";
