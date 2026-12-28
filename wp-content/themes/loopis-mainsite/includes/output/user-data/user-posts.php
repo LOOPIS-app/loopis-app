@@ -46,74 +46,85 @@ $activity_url = home_url('/activity/');
 	'status' => 'all',
 ]), $activity_url) ); ?>">→ Visa alla</a></div></div>
 <hr>
+
+<div class="span-list">
 <?php if ($count_posts_submitted > 0) : ?>
 <!--Output list of post types-->
 <?php if ($count_posts_new > 0) : ?>
-<p><a href="<?php echo esc_url( add_query_arg(array([
+<a href="<?php echo esc_url( add_query_arg(array([
 	'view' => 'posts-submitted', 
 	'id'=>$user_id,
 	'status' => 'new',
-]), $activity_url) ); ?>"><span class="big-link">⏳ <?php echo $count_posts_new; ?> väntar på lottning</span></a></p>
+]), $activity_url) ); ?>">
+<span class="big-link">⏳ <?php echo $count_posts_new; ?> väntar på lottning</span></a><br>
 <?php endif; ?>
 <?php if ($count_posts_old > 0) : ?>
-<p><a href="<?php echo esc_url( add_query_arg(array([
+<a href="<?php echo esc_url( add_query_arg(array([
 	'view' => 'posts-submitted', 
 	'id'=>$user_id,
 	'status' => 'old',
-]), $activity_url) ); ?>"><span class="big-link">🟢 <?php echo $count_posts_old; ?> väntar på paxning</span></a></p>
+]), $activity_url) ); ?>">
+<span class="big-link">🟢 <?php echo $count_posts_old; ?> väntar på paxning</span></a><br>
 <?php endif; ?>
 <?php if ($count_posts_booked > 0) : ?>
-<p><a href="<?php echo esc_url( add_query_arg(array([
+<a href="<?php echo esc_url( add_query_arg(array([
 	'view' => 'posts-submitted', 
 	'id'=>$user_id,
 	'status' => 'booked',
-]), $activity_url) ); ?>"><span class="big-link">💖 <?php echo $count_posts_booked; ?> är paxade</span></a></p>
+]), $activity_url) ); ?>"><span class="big-link">💖 <?php echo $count_posts_booked; ?> är paxade</span></a><br>
 <?php endif; ?>
 <?php if ($count_posts_locker > 0) : ?>
-<p><a href="<?php echo esc_url( add_query_arg(array([
+<a href="<?php echo esc_url( add_query_arg(array([
 	'view' => 'posts-submitted', 
 	'id'=>$user_id,
 	'status' => 'locker',
-]), $activity_url) ); ?>"><span class="big-link">⏹ <?php echo $count_posts_locker; ?> är i skåpet</span></a></p>
+]), $activity_url) ); ?>">
+<span class="big-link">⏹ <?php echo $count_posts_locker; ?> är i skåpet</span></a><br>
 <?php endif; ?>
 <?php if ($count_posts_given > 0) : ?>
-<p><a href="<?php echo esc_url( add_query_arg(array([
+<a href="<?php echo esc_url( add_query_arg(array([
 	'view' => 'posts-submitted', 
 	'id'=>$user_id,
 	'status' => 'fetched',
-]), $activity_url) ); ?>"><span class="big-link">✅ <?php echo $count_posts_given; ?> är lämnade</span></a></p>
+]), $activity_url) ); ?>">
+<span class="big-link">✅ <?php echo $count_posts_given; ?> är lämnade</span></a><br>
 <?php endif; ?>
 <?php if ($count_posts_removed > 0) : ?>
-<p><a href="<?php echo esc_url( add_query_arg(array([
+<a href="<?php echo esc_url( add_query_arg(array([
 	'view' => 'posts-submitted', 
 	'id'=>$user_id,
 	'status' => 'removed',
-]), $activity_url) ); ?>"><span class="big-link">❌ <?php echo $count_posts_removed; ?> är borttagna</span></a></p>
+]), $activity_url) ); ?>">
+<span class="big-link">❌ <?php echo $count_posts_removed; ?> är borttagna</span></a><br>
 <?php endif; ?>
 <?php if ($count_posts_archived > 0) : ?>
-<p><a href="<?php echo esc_url( add_query_arg(array([
+<a href="<?php echo esc_url( add_query_arg(array([
 	'view' => 'posts-submitted', 
 	'id'=>$user_id,
 	'status' => 'archived',
-]), $activity_url) ); ?>"><span class="big-link">⭕ <?php echo $count_posts_archived; ?> är arkiverade</span></a></p>
+]), $activity_url) ); ?>">
+<span class="big-link">⭕ <?php echo $count_posts_archived; ?> är arkiverade</span></a><br>
 <?php endif; ?>
 <?php if ($count_posts_paused > 0) : ?>
-<p><a href="<?php echo esc_url( add_query_arg(array([
+<a href="<?php echo esc_url( add_query_arg(array([
 	'view' => 'posts-submitted', 
 	'id'=>$user_id,
 	'status' => 'paused',
-]), $activity_url) ); ?>"><span class="big-link">😎 <?php echo $count_posts_paused; ?> är pausade</span></a></p>
+]), $activity_url) ); ?>">
+<span class="big-link">😎 <?php echo $count_posts_paused; ?> är pausade</span></a><br>
 <?php endif; ?>
 <?php if ($count_posts_disappeared > 0) : ?>
-<p><a href="<?php echo esc_url( add_query_arg(array([
+<a href="<?php echo esc_url( add_query_arg(array([
 	'view' => 'posts-submitted', 
 	'id'=>$user_id,
 	'status' => 'disappeared',
-]), $activity_url) ); ?>"><span class="big-link">💢 <?php echo $count_posts_disappeared; ?> är försvunna</span></a></p>
+]), $activity_url) ); ?>">
+<span class="big-link">💢 <?php echo $count_posts_disappeared; ?> är försvunna</span></a><br>
 <?php endif; ?>
 <?php else : ?>
 		<p>💢 Inga annonser ännu.</p>
 <?php endif; ?>
+</div>
 
 <h3>❤ <?php echo $first_name;?>s paxningar</h3>
 <div class="columns"><div class="column1">↓ <?php echo $count_others_claimed; ?> annons<?php if ($count_others_claimed !== 1) { echo "er"; } ?></div>
@@ -123,24 +134,22 @@ $activity_url = home_url('/activity/');
 	'status' => 'all',
 ]), $activity_url) ); ?>">→ Visa alla</a></div></div>
 <hr>
+
+<div class="span-list">
 <?php if ($count_others_claimed > 0) : ?>
 <?php if ($count_others_booked > 0) : ?>
-<p>
-	<a href="<?php echo esc_url( add_query_arg(array([
+<a href="<?php echo esc_url( add_query_arg(array([
 		'view' => 'posts-booked', 
 	    'id'=>$user_id,	
-        ]), $activity_url) ); ?>"><span class="big-link">💝 <?php echo $count_others_booked; ?> är paxade</span>
-	</a>
-</p>
+        ]), $activity_url) ); ?>">
+		<span class="big-link">💝 <?php echo $count_others_booked; ?> är paxade</span></a><br>
 <?php endif; ?>
 <?php if ($count_others_fetched > 0) : ?>
-<p>
-	<a href="<?php echo esc_url( add_query_arg(array([
+<a href="<?php echo esc_url( add_query_arg(array([
 			'view' => 'posts-fetched', 
 	        'id'=>$user_id,		
-            ]), $activity_url) ); ?>"><span class="big-link">☑ <?php echo $count_others_fetched; ?> är hämtade</span>
-	</a>
-</p>
+            ]), $activity_url) ); ?>">
+			<span class="big-link">☑ <?php echo $count_others_fetched; ?> är hämtade</span></a><br>
 <?php endif; ?>
 <?php else : ?>
 		<p>💢 Inga paxningar ännu.</p>

@@ -56,7 +56,9 @@ if ($count_submitted !== 0) { $given_percentage = round(($count_given / $count_s
 </div><!-- wrapped -->
 
 <!--ADMIN LOG-->
-<?php if (current_user_can('manage_options') || current_user_can('loopis_admin')) { include LOOPIS_MAINSITE_DIR . '/includes/output/user-data/admin-summary.php'; } ?>
+<?php if (current_user_can('manage_options') || current_user_can('loopis_admin')) { 
+    include LOOPIS_MAINSITE_DIR . '/includes/output/user-data/admin-summary.php'; 
+    } ?>
 
 <?php endif; ?>
 
